@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "redis-bigkey"
+dynamic = ["version"]
+description = ''
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+keywords = ["redis", "cluster", "bigkey", "monitoring", "performance"]
+authors = [
+  { name = "Xiang Wang", email = "ramwin@qq.com" },
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
+]
+dependencies = [
+    "redis>=4.0.0",
+]
+
+
+[project.scripts]
+redis-bigkey-scan = "redis_bigkey.cli:main"
+
+[project.urls]
+Documentation = "https://github.com/ramwin/redis-bigkey#readme"
+Issues = "https://github.com/ramwin/redis-bigkey/issues"
+Source = "https://github.com/ramwin/redis-bigkey"
+
+[tool.hatch.version]
+path = "src/redis_bigkey/__about__.py"
+
+[tool.hatch.envs.types]
+extra-dependencies = [
+  "mypy>=1.0.0",
+]
+[tool.hatch.envs.types.scripts]
+check = "mypy --install-types --non-interactive {args:src/redis_bigkey tests}"
+
+[tool.coverage.run]
+source_pkgs = ["redis_bigkey", "tests"]
+branch = true
+parallel = true
+omit = [
+  "src/redis_bigkey/__about__.py",
+]
+
+[tool.coverage.paths]
+redis_bigkey = ["src/redis_bigkey", "*/redis-bigkey/src/redis_bigkey"]
+tests = ["tests", "*/redis-bigkey/tests"]
+
+[tool.coverage.report]
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+]

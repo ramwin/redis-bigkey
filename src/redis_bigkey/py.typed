@@ -1,0 +1,3 @@
+# This file marks this package as providing type information.
+# It should be empty. Its presence indicates that the package
+# supports type checking as per PEP 561.
